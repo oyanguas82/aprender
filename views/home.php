@@ -3,11 +3,24 @@ declare(strict_types=1);
 
 use App\Domain\Lesson;
 use App\Domain\Project;
+use App\Support\Html;
 
 /** @var list<Lesson> $lessons */
 /** @var list<Project> $projects */
 /** @var string $activeLessonId */
 ?>
+<section class="portal-band">
+    <div>
+        <p class="lesson-kicker">Plataforma de aprendizaje</p>
+        <h1>Aprender logica de programacion con PHP</h1>
+        <p>Los aprendices ingresan con su documento, desarrollan actividades y consultan su avance. El instructor importa aprendices y revisa el rendimiento general.</p>
+    </div>
+    <div class="portal-actions">
+        <a class="primary-link" href="<?= Html::route('aprendiz'); ?>">Ingresar como aprendiz</a>
+        <a class="secondary-link" href="<?= Html::route('instructor'); ?>">Dashboard instructor</a>
+    </div>
+</section>
+
 <div class="app-shell" data-lesson-count="<?= count($lessons); ?>">
     <?= $this->partial('partials/sidebar', [
         'lessons' => $lessons,

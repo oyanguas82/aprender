@@ -5,6 +5,7 @@ use App\Support\Html;
 
 /** @var string $content */
 /** @var string $pageTitle */
+/** @var list<array{type: string, message: string}> $flashMessages */
 
 $assetPrefix = defined('APP_ASSET_PREFIX') ? APP_ASSET_PREFIX : '';
 ?>
@@ -18,6 +19,25 @@ $assetPrefix = defined('APP_ASSET_PREFIX') ? APP_ASSET_PREFIX : '';
     <script src="<?= Html::escape($assetPrefix); ?>assets/js/app.js" defer></script>
 </head>
 <body>
+    <header class="topbar">
+        <a class="topbar-brand" href="<?= Html::route('/'); ?>">PHP Logica</a>
+        <nav class="topbar-nav" aria-label="Navegacion principal">
+            <a href="<?= Html::route('/'); ?>">Inicio</a>
+            <a href="<?= Html::route('aprendiz'); ?>">Aprendiz</a>
+            <a href="<?= Html::route('instructor'); ?>">Instructor</a>
+        </nav>
+    </header>
+
+    <?php if ($flashMessages !== []): ?>
+        <div class="flash-stack" aria-live="polite">
+            <?php foreach ($flashMessages as $message): ?>
+                <div class="flash-message <?= Html::escape($message['type']); ?>">
+                    <?= Html::escape($message['message']); ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
     <?= $content; ?>
 </body>
 </html>

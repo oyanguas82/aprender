@@ -1,1 +1,5 @@
 *.log
+storage/*.json
+storage/uploads/*
+!storage/.gitkeep
+!storage/uploads/.gitkeep

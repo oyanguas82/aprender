@@ -7,7 +7,10 @@ use RuntimeException;
 
 final readonly class View
 {
-    public function __construct(private string $basePath)
+    public function __construct(
+        private string $basePath,
+        private ?Session $session = null
+    )
     {
     }
 
@@ -21,6 +24,7 @@ final readonly class View
         return $this->renderFile('layout', [
             'content' => $content,
             'pageTitle' => $data['pageTitle'] ?? 'Aprender logica de programacion con PHP',
+            'flashMessages' => $this->session?->consumeFlash() ?? [],
         ]);
     }
 
