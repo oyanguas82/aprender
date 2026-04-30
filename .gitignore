@@ -1,4 +1,5 @@
 *.log
+config/local.php
 storage/*.json
 storage/uploads/*
 !storage/.gitkeep

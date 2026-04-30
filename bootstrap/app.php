@@ -7,6 +7,7 @@ use App\Controller\InstructorController;
 use App\Controller\LearnerAuthController;
 use App\Controller\LearnerDashboardController;
 use App\Core\Container;
+use App\Core\PdoFactory;
 use App\Core\Session;
 use App\Core\View;
 use App\Repository\ActivityResultRepositoryInterface;
@@ -16,6 +17,8 @@ use App\Repository\JsonDataStore;
 use App\Repository\JsonLearnerRepository;
 use App\Repository\LearnerRepositoryInterface;
 use App\Repository\LearningRepositoryInterface;
+use App\Repository\MySqlActivityResultRepository;
+use App\Repository\MySqlLearnerRepository;
 use App\Service\ActivityService;
 use App\Service\CsvSpreadsheetReader;
 use App\Service\LearnerImportService;
@@ -26,6 +29,8 @@ require __DIR__ . '/autoload.php';
 
 $container = new Container();
 $appConfig = require __DIR__ . '/../config/app.php';
+$databaseConfig = require __DIR__ . '/../config/database.php';
+$useMySql = ($databaseConfig['driver'] ?? 'json') === 'mysql';
 
 $container->set(Session::class, static fn (): Session => new Session());
 
@@ -42,6 +47,13 @@ $container->set(
     static fn (): JsonDataStore => new JsonDataStore((string) $appConfig['storage_file'])
 );
 
+if ($useMySql) {
+    $container->set(
+        PDO::class,
+        static fn (): PDO => (new PdoFactory($databaseConfig))->create()
+    );
+}
+
 $container->set(
     LearningRepositoryInterface::class,
     static function (): LearningRepositoryInterface {
@@ -53,16 +65,16 @@ $container->set(
 
 $container->set(
     LearnerRepositoryInterface::class,
-    static fn (Container $container): LearnerRepositoryInterface => new JsonLearnerRepository(
-        $container->get(JsonDataStore::class)
-    )
+    static fn (Container $container): LearnerRepositoryInterface => $useMySql
+        ? new MySqlLearnerRepository($container->get(PDO::class))
+        : new JsonLearnerRepository($container->get(JsonDataStore::class))
 );
 
 $container->set(
     ActivityResultRepositoryInterface::class,
-    static fn (Container $container): ActivityResultRepositoryInterface => new JsonActivityResultRepository(
-        $container->get(JsonDataStore::class)
-    )
+    static fn (Container $container): ActivityResultRepositoryInterface => $useMySql
+        ? new MySqlActivityResultRepository($container->get(PDO::class))
+        : new JsonActivityResultRepository($container->get(JsonDataStore::class))
 );
 
 $container->set(

@@ -33,6 +33,7 @@ Proyecto educativo en PHP organizado con una arquitectura simple y extensible.
 - Instructor: ingreso con clave, importacion de aprendices y dashboard grupal.
 - Importador: acepta `.xlsx` y `.csv` sin dependencias externas.
 - Analisis: calcula avance, promedio, intentos, actividades pendientes y temas por reforzar.
+- Base de datos: usa JSON en local por defecto y MySQL en hosting al activar `config/local.php`.
 
 ## Columnas para importar aprendices
 
@@ -81,3 +82,5 @@ Para conectar el repositorio con hosting compartido mediante SSH, revisa:
 ```text
 docs/deploy-hostinger.md
 ```
+
+La configuracion MySQL de produccion debe ir en `config/local.php`, que no se sube a Git.

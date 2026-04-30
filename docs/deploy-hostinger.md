@@ -29,9 +29,64 @@ Rama: main
 Si el panel pide ruta de despliegue, usa una de estas opciones:
 
 - Mejor opcion: apuntar el dominio a la carpeta `public`.
-- Opcion compatible: clonar el proyecto completo en `public_html`; el `index.php` de la raiz cargara la app y las reglas `.htaccess` protegeran carpetas internas.
+- Opcion compatible: clonar el proyecto completo en `public_html/dev`; el `index.php` de la raiz cargara la app y las reglas `.htaccess` protegeran carpetas internas.
 
-## 3. Configurar permisos
+La ruta que compartiste corresponde al administrador de archivos:
+
+```text
+https://srv1436-files.hstgr.io/8e57a803b27bd8ed/files/public_html/dev/
+```
+
+En el panel de Git de Hostinger, la carpeta de despliegue debe ser la carpeta equivalente a `public_html/dev`.
+
+## 3. Configurar MySQL
+
+Datos entregados:
+
+```text
+Base de datos: u631215701_aprender
+Usuario: u631215701_instructor
+Host habitual en Hostinger: localhost
+```
+
+La contrasena de MySQL no debe guardarse en GitHub. En el hosting crea el archivo privado:
+
+```text
+config/local.php
+```
+
+Puedes partir de `config/local.example.php` y dejarlo asi:
+
+```php
+<?php
+declare(strict_types=1);
+
+return [
+    'app' => [
+        'instructor_pin' => 'CAMBIA_ESTA_CLAVE',
+    ],
+    'database' => [
+        'driver' => 'mysql',
+        'host' => 'localhost',
+        'port' => 3306,
+        'database' => 'u631215701_aprender',
+        'username' => 'u631215701_instructor',
+        'password' => 'AQUI_LA_CONTRASENA_MYSQL',
+        'charset' => 'utf8mb4',
+        'auto_migrate' => true,
+    ],
+];
+```
+
+`config/local.php` esta ignorado por Git para no exponer credenciales.
+
+La app crea automaticamente las tablas cuando `auto_migrate` esta en `true`. Si prefieres hacerlo manualmente, importa en phpMyAdmin:
+
+```text
+database/schema.sql
+```
+
+## 4. Configurar permisos
 
 La aplicacion necesita escribir en:
 
@@ -47,11 +102,12 @@ Permisos sugeridos:
 664 para archivos
 ```
 
-## 4. Seguridad
+## 5. Seguridad
 
 - No subir `storage/app.json` al repositorio.
 - No subir archivos reales importados de aprendices.
 - Cambiar la clave inicial del instructor.
+- No subir `config/local.php`.
 
 La clave de instructor por defecto es:
 
@@ -65,7 +121,7 @@ En produccion, configura la variable de entorno:
 INSTRUCTOR_PIN=tu_clave_segura
 ```
 
-## 5. Actualizar la web
+## 6. Actualizar la web
 
 Cuando hagas cambios:
 
