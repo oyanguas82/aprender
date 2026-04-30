@@ -73,3 +73,11 @@ Luego abre:
 ```text
 http://127.0.0.1:8087/
 ```
+
+## Despliegue
+
+Para conectar el repositorio con hosting compartido mediante SSH, revisa:
+
+```text
+docs/deploy-hostinger.md
+```
